@@ -21,6 +21,6 @@ rules:
     unique: true
   - name: payment-type-valid
     column: payment_type
-    dimention: VALIDITY
+    dimension: VALIDITY
     threshold: 1.0
     set: [CARD, CASH, WALLET]
