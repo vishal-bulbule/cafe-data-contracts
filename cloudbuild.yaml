@@ -1,0 +1,21 @@
+# Plan on every branch; apply only on main
+steps:
+  - id: init
+    name: hashicorp/terraform:1.9.8
+    args: ["init", "-input=false"]
+  - id: plan
+    name: hashicorp/terraform:1.9.8
+    args: ["plan", "-input=false", "-out=tfplan"]
+  - id: apply
+    name: hashicorp/terraform:1.9.8
+    entrypoint: sh
+    args:
+      - -c
+      - |
+        if [ "$BRANCH_NAME" = "main" ]; then
+          terraform apply -input=false tfplan
+        else
+          echo "Branch $BRANCH_NAME: plan only, nothing applied"
+        fi
+options:
+  logging: CLOUD_LOGGING_ONLY

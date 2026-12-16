@@ -1,0 +1,21 @@
+# Data contract: cafe_kc.orders
+owner: data-team
+consumers: [finance-dashboard, outlet-managers]
+dataset: cafe_kc
+table: orders
+refresh: daily
+rules:
+  - name: outlet-not-null
+    column: outlet_id
+    dimension: COMPLETENESS
+    threshold: 1.0
+    non_null: true
+  - name: amount-not-negative
+    column: amount
+    dimension: VALIDITY
+    threshold: 1.0
+    range: { min: "0" }
+  - name: order-id-unique
+    column: order_id
+    dimension: UNIQUENESS
+    unique: true
