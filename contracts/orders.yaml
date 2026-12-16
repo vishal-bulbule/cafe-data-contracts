@@ -19,3 +19,8 @@ rules:
     column: order_id
     dimension: UNIQUENESS
     unique: true
+  - name: payment-type-valid
+    column: payment_type
+    dimention: VALIDITY
+    threshold: 1.0
+    set: [CARD, CASH, WALLET]
